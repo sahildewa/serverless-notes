@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <p class="app__eyebrow">Serverless notes</p>
+      <h1 class="app__title">Notes</h1>
+      <p class="app__subtitle">Write it down. It is saved to the cloud.</p>
+    </header>
+
+    <form class="composer" id="note-form">
+      <label class="visually-hidden" for="note-text">Note text</label>
+      <textarea
+        id="note-text"
+        name="text"
+        rows="3"
+        maxlength="2000"
+        placeholder="What is on your mind?"
+        required
+      ></textarea>
+      <div class="composer__actions">
+        <span class="composer__hint" id="char-count">0 / 2000</span>
+        <button class="button button--primary" type="submit" id="add-button">Add note</button>
+      </div>
+    </form>
+
+    <p class="message" id="message" role="status" aria-live="polite"></p>
+
+    <section class="notes" aria-labelledby="notes-heading">
+      <div class="notes__header">
+        <h2 class="notes__heading" id="notes-heading">Saved notes</h2>
+        <span class="notes__count" id="notes-count">0</span>
+      </div>
+      <ul class="notes__list" id="notes-list"></ul>
+      <p class="notes__empty" id="notes-empty">No notes yet. Add your first one above.</p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
