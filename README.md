@@ -71,8 +71,6 @@ The Lambda function reaches DynamoDB through an IAM execution role that allows o
 
 ---
 
----
-
 ## 4. AWS Services Used
 
 | Service | Role in this project |
@@ -114,7 +112,7 @@ Each note looks like this:
 ```json
 {
   "id": "be66e759-71bd-42af-b4a8-84c28d42ceda",
-  "text": "My is make 100rupess per-day",
+  "text": "Buy groceries",
   "created": "2026-11-23T05:30:00+00:00"
 }
 ```
@@ -132,7 +130,9 @@ project/
 |   |-- style.css           # styling
 |   |-- app.js              # fetch calls to the API
 |   `-- config.js           # holds the API base URL
-|-- images/                 # screenshots used in this README
+|-- backend/
+|   `-- lambda_function.py  # the whole API in one Lambda function
+|-- images/                 # screenshots and diagram used in this README
 `-- README.md
 ```
 
@@ -143,11 +143,11 @@ project/
 The stack was built back to front, so every piece had something to connect to.
 
 1. **DynamoDB:** create a table named `notes` with partition key `id` (String) and on-demand capacity.
-2. **Lambda:** create a Python function, paste in `lambda_function.py`, and set the environment variable `TABLE_NAME=notes`.
+2. **Lambda:** create a Python function, paste in `backend/lambda_function.py`, and set the environment variable `TABLE_NAME=notes`.
 3. **IAM:** add an inline policy to the Lambda role allowing the DynamoDB actions the code uses (`PutItem`, `Scan`, `DeleteItem`) on the notes table only.
 4. **Test the function** with sample events for GET, POST and DELETE before adding any API.
 5. **API Gateway:** create an HTTP API with routes `GET /notes`, `POST /notes` and `DELETE /notes/{id}`, all integrated with the Lambda, then enable CORS.
-6. **Frontend config:** put the API Gateway invoke URL (no trailing slash and without `/notes`) into `config.js`.
+6. **Frontend config:** put the API Gateway invoke URL (no trailing slash and without `/notes`) into `frontend/config.js`.
 7. **S3:** create a private bucket with Block Public Access on, and upload the four frontend files at the top level.
 8. **CloudFront:** create a distribution with the bucket as origin, Origin Access Control enabled, and `index.html` as the default root object.
 
@@ -247,6 +247,7 @@ The S3 origin with Origin Access Control.
 ## 12. Future Improvements
 
 - Restrict CORS to the CloudFront domain instead of allowing any origin
+- Rebuild the stack with CloudFormation or Terraform (infrastructure as code)
 - Add a CI/CD pipeline that deploys on every push
 - Add user login with Amazon Cognito so each person sees only their own notes
 - Add CloudWatch alarms for Lambda errors
